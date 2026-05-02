@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Disk Request Scheduler | Premium Visualization</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Disk Scheduling Visualizer</h1>
+            <p class="subtitle">Efficient head movement algorithms for cloud storage optimization</p>
+        </header>
+
+        <main class="grid-layout">
+            <aside class="card">
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="diskSize">Total Tracks (0 to N-1)</label>
+                        <input type="number" id="diskSize" value="200" placeholder="e.g. 200">
+                    </div>
+                    <div class="input-group">
+                        <label for="headPosition">Initial Head Position</label>
+                        <input type="number" id="headPosition" value="50" placeholder="e.g. 50">
+                    </div>
+                    <div class="input-group">
+                        <label for="requests">Request Queue (Comma separated)</label>
+                        <input type="text" id="requests" value="82, 170, 43, 140, 24, 16, 190" placeholder="82, 170, 43, ...">
+                    </div>
+                    <div class="input-group">
+                        <label for="algorithm">Scheduling Algorithm</label>
+                        <select id="algorithm">
+                            <option value="fcfs">First Come First Serve (FCFS)</option>
+                            <option value="sstf">Shortest Seek Time First (SSTF)</option>
+                            <option value="scan">SCAN (Elevator)</option>
+                            <option value="cscan">C-SCAN (Circular SCAN)</option>
+                            <option value="look">LOOK</option>
+                            <option value="clook">C-LOOK</option>
+                        </select>
+                    </div>
+                    <div class="input-group" id="directionGroup" style="display: none;">
+                        <label for="direction">Initial Direction</label>
+                        <select id="direction">
+                            <option value="high">Towards High (Right)</option>
+                            <option value="low">Towards Low (Left)</option>
+                        </select>
+                    </div>
+                    <button class="btn" id="runBtn">Simulate Algorithm</button>
+                    <button class="btn" id="compareBtn" style="background: transparent; border: 1px solid var(--primary); margin-top: 0;">Compare All</button>
+                </div>
+            </aside>
+
+            <section class="visualization-section">
+                <div class="card">
+                    <div class="track-labels">
+                        <span id="startTrack">0</span>
+                        <span id="endTrack">199</span>
+                    </div>
+                    <div class="viz-container">
+                        <canvas id="chartCanvas"></canvas>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalMovement">0</div>
+                            <div class="stat-label">Total Head Movement</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="avgMovement">0</div>
+                            <div class="stat-label">Avg. Seek Time</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="currentAlgo">-</div>
+                            <div class="stat-label">Active Algorithm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="comparisonCard" style="display: none;">
+                    <h3 style="margin-bottom: 1rem;">Performance Comparison</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Total Movement</th>
+                                <th>Avg. Seek Time</th>
+                                <th>Efficiency</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparisonBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="algorithms.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
